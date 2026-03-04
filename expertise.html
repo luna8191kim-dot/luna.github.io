@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertise | KIM SU YOUNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --warm-beige: #F9F7F2;
+            --warm-brown: #5D534A;
+            --point-orange: #D98C5F;
+            --soft-cream: #FFFDF9;
+            --text-sub: #7A7267;
+            --transition: all 0.4s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans KR', sans-serif; background: var(--soft-cream); color: var(--warm-brown); }
+        .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        header { height: 85px; background: #fff; display: flex; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        header .inner { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; color: var(--warm-brown); }
+        nav ul { display: flex; gap: 30px; }
+        nav ul li a { font-size: 15px; color: var(--text-sub); }
+        nav ul li a.active { color: var(--point-orange); font-weight: 700; }
+
+        section { padding: 120px 0; }
+        .sec-header { text-align: center; margin-bottom: 80px; }
+        .sec-header h2 { font-size: 40px; margin-bottom: 15px; letter-spacing: -1.5px; }
+        
+        .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+        .card { padding: 50px 40px; background: #fff; border-radius: 30px; transition: var(--transition); border: 1px solid rgba(0,0,0,0.03); }
+        .card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px rgba(93, 83, 74, 0.08); }
+        .icon { width: 65px; height: 65px; background: var(--warm-beige); color: var(--point-orange); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+        .card h3 { font-size: 22px; margin-bottom: 20px; }
+        .card p { color: var(--text-sub); font-size: 16px; line-height: 1.7; }
+
+        @media (max-width: 900px) { .card-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="inner">
+            <a href="index.html" class="logo">KIM SU YOUNG</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="expertise.html" class="active">Expertise</a></li>
+                    <li><a href="story.html">Class Story</a></li>
+                    <li><a href="life.html">Life</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section>
+        <div class="inner">
+            <div class="sec-header">
+                <p style="color:var(--point-orange); font-weight:700; letter-spacing: 2px;">LECTURE FIELD</p>
+                <h2>주요 강의 분야</h2>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="icon"><i data-lucide="brain-circuit"></i></div>
+                    <h3>AI 융합 교육</h3>
+                    <p>어려운 AI가 아닌, 우리 일상을 풍요롭게 만드는 친근한 인공지능 활용법을 쉽고 재미있게 풀어냅니다.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"><i data-lucide="smile"></i></div>
+                    <h3>디지털 리터러시</h3>
+                    <p>세대 간의 디지털 격차를 해소하고, 모두가 즐겁게 소통할 수 있는 매너와 기술을 함양합니다.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"><i data-lucide="sparkles"></i></div>
+                    <h3>콘텐츠 창작</h3>
+                    <p>디지털 도구를 활용해 나만의 생각과 감성을 표현하는 시각적인 콘텐츠 제작 교육을 지향합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

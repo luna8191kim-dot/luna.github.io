@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIM SU YOUNG | AI & Digital Literacy Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --warm-beige: #F9F7F2;
+            --warm-brown: #5D534A;
+            --point-orange: #D98C5F;
+            --soft-cream: #FFFDF9;
+            --text-main: #3E362E;
+            --text-sub: #7A7267;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { 
+            font-family: 'Noto Sans KR', sans-serif; 
+            color: var(--text-main); 
+            line-height: 1.8; 
+            background-color: var(--soft-cream); 
+            overflow-x: hidden;
+        }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+        .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* --- Navigation --- */
+        header { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            background: rgba(255, 253, 249, 0.9); 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid rgba(93, 83, 74, 0.05); 
+        }
+        header .inner { 
+            height: 85px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .logo { 
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 800; 
+            font-size: 22px; 
+            color: var(--warm-brown); 
+            letter-spacing: -0.5px; 
+        }
+        nav ul { display: flex; gap: 35px; }
+        nav ul li a { 
+            font-size: 15px; 
+            font-weight: 500; 
+            color: var(--text-sub); 
+            transition: var(--transition); 
+            position: relative;
+        }
+        nav ul li a:hover, nav ul li a.active { color: var(--point-orange); }
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: var(--point-orange);
+            border-radius: 50%;
+        }
+
+        /* --- Hero Section --- */
+        .hero { 
+            padding: 220px 0 140px; 
+            background: linear-gradient(135deg, var(--soft-cream) 0%, var(--warm-beige) 100%); 
+            position: relative; 
+        }
+        .hero .inner { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 60px; 
+        }
+        .hero-text { flex: 1.2; }
+        .hero-text .badge { 
+            color: var(--point-orange); 
+            font-weight: 700; 
+            font-size: 14px; 
+            letter-spacing: 2px; 
+            margin-bottom: 25px; 
+            display: inline-block;
+            background: rgba(217, 140, 95, 0.1);
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+        .hero-text h1 { 
+            font-size: clamp(38px, 5vw, 64px); 
+            line-height: 1.2; 
+            margin-bottom: 30px; 
+            font-weight: 700; 
+            color: var(--warm-brown); 
+            letter-spacing: -2px; 
+        }
+        .hero-text p { 
+            font-size: 20px; 
+            color: var(--text-sub); 
+            margin-bottom: 45px; 
+            max-width: 580px; 
+            font-weight: 300; 
+            word-break: keep-all;
+        }
+
+        .btn { 
+            padding: 18px 40px; 
+            border-radius: 50px; 
+            font-weight: 600; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 12px; 
+            transition: var(--transition); 
+            border: none; 
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-primary { 
+            background: var(--point-orange); 
+            color: #fff; 
+            box-shadow: 0 10px 25px rgba(217, 140, 95, 0.25); 
+        }
+        .btn-primary:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 35px rgba(217, 140, 95, 0.35); 
+        }
+
+        /* --- Profile Image with Morphing --- */
+        .hero-image { 
+            flex: 0.8; 
+            display: flex; 
+            justify-content: center;
+            position: relative;
+        }
+        .image-container { 
+            width: 380px; 
+            height: 380px; 
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; 
+            overflow: hidden; 
+            border: 10px solid #fff; 
+            box-shadow: 0 40px 80px rgba(93, 83, 74, 0.15); 
+            animation: morphing 12s infinite alternate ease-in-out; 
+        }
+        .image-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s;
+        }
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            100% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+
+        /* --- Decorative Elements --- */
+        .deco-circle {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--point-orange);
+            opacity: 0.05;
+            border-radius: 50%;
+            z-index: -1;
+            bottom: 10%;
+            left: 5%;
+        }
+
+        /* --- Footer --- */
+        footer { 
+            background: var(--warm-brown); 
+            color: var(--warm-beige); 
+            padding: 60px 0; 
+            text-align: center; 
+        }
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        footer p {
+            font-size: 14px;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        @media (max-width: 992px) {
+            .hero .inner { flex-direction: column; text-align: center; padding-top: 40px; }
+            .hero-image { order: 1; }
+            .hero-text { order: 2; }
+            .image-container { width: 300px; height: 300px; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="inner">
+            <a href="index.html" class="logo">KIM SU YOUNG</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="expertise.html">Expertise</a></li>
+                    <li><a href="story.html">Class Story</a></li>
+                    <li><a href="life.html">Life</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="deco-circle"></div>
+            <div class="inner">
+                <div class="hero-text">
+                    <span class="badge">디지털 리터러시 전문가</span>
+                    <h1>기술에 온기를 더하는<br>강사 김수영입니다.</h1>
+                    <p>
+                        복잡하고 차갑게 느껴지는 AI 기술도 사람을 향할 때 비로소 진정한 가치가 있습니다. 
+                        모두가 소외 없이 즐겁게 누리는 따뜻한 디지털 세상을 함께 만듭니다.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="expertise.html" class="btn btn-primary">교육 철학 및 분야 보기 <i data-lucide="heart"></i></a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-container">
+                        <img src="me.png" alt="김수영 강사 프로필" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop'">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="inner">
+            <span class="footer-logo">KIM SU YOUNG</span>
+            <p>© 2026 KIM SU YOUNG. Warm Digital Experience for Everyone.</p>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Story | KIM SU YOUNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --warm-beige: #F9F7F2;
+            --warm-brown: #5D534A;
+            --point-orange: #D98C5F;
+            --soft-cream: #FFFDF9;
+            --text-sub: #7A7267;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans KR', sans-serif; background: var(--warm-beige); }
+        .inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        header { height: 85px; background: #fff; display: flex; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        header .inner { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; color: var(--warm-brown); }
+        nav ul { display: flex; gap: 30px; }
+        nav ul li a { font-size: 15px; color: var(--text-sub); text-decoration: none; }
+        nav ul li a.active { color: var(--point-orange); font-weight: 700; }
+
+        section { padding: 100px 0; }
+        .sec-header { text-align: center; margin-bottom: 80px; }
+        .sec-header h2 { font-size: 36px; margin-bottom: 10px; color: var(--warm-brown); }
+        
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 35px; }
+        .gallery-item { background: #fff; border-radius: 25px; overflow: hidden; box-shadow: 0 10px 30px rgba(93, 83, 74, 0.05); transition: 0.4s; }
+        .gallery-item:hover { transform: scale(1.02); }
+        .img-placeholder { height: 280px; background: var(--soft-cream); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--point-orange); gap: 10px; }
+        .content { padding: 30px; }
+        .tag { color: var(--point-orange); font-weight: 700; font-size: 13px; background: var(--warm-beige); padding: 4px 12px; border-radius: 50px; }
+        .content h4 { margin: 15px 0 10px; font-size: 20px; color: var(--warm-brown); }
+        .content p { font-size: 15px; color: var(--text-sub); line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="inner">
+            <a href="index.html" class="logo">KIM SU YOUNG</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="expertise.html">Expertise</a></li>
+                    <li><a href="story.html" class="active">Class Story</a></li>
+                    <li><a href="life.html">Life</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section>
+        <div class="inner">
+            <div class="sec-header">
+                <h2>수업 이야기</h2>
+                <p>배움의 열기가 가득했던 현장들을 소개합니다.</p>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <div class="img-placeholder">
+                        <i data-lucide="image" size="48" style="opacity:0.3"></i>
+                        <span style="font-size:12px; font-weight:500;">사진을 준비 중입니다</span>
+                    </div>
+                    <div class="content">
+                        <span class="tag">인공지능 교육</span>
+                        <h4>미래 초등학교 AI 창의 캠프</h4>
+                        <p>아이들이 직접 만든 AI 동화 캐릭터로 연극을 하며 기술에 대한 즐거운 경험을 나눈 순간입니다.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="img-placeholder">
+                        <i data-lucide="image" size="48" style="opacity:0.3"></i>
+                        <span style="font-size:12px; font-weight:500;">사진을 준비 중입니다</span>
+                    </div>
+                    <div class="content">
+                        <span class="tag">콘텐츠 제작</span>
+                        <h4>철산중학교 캔바 디자인 교실</h4>
+                        <p>디자인을 통해 자신만의 개성을 표현하며 디지털 창작의 기쁨을 함께했습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life & Value | KIM SU YOUNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --warm-beige: #F9F7F2;
+            --warm-brown: #5D534A;
+            --point-orange: #D98C5F;
+            --soft-cream: #FFFDF9;
+            --text-sub: #7A7267;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans KR', sans-serif; background: var(--soft-cream); color: var(--warm-brown); overflow-x: hidden; }
+        .inner { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        
+        header { height: 85px; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; align-items: center; }
+        header .inner { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; color: var(--warm-brown); text-decoration: none; }
+        nav ul { display: flex; gap: 30px; list-style: none; }
+        nav ul li a { font-size: 15px; color: var(--text-sub); text-decoration: none; }
+        nav ul li a.active { color: var(--point-orange); font-weight: 700; }
+
+        .life-hero { padding: 120px 0 80px; text-align: center; }
+        .life-hero h2 { font-size: 44px; font-weight: 800; color: var(--warm-brown); letter-spacing: -2px; }
+        
+        .value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; padding-bottom: 100px; }
+        .value-card { padding: 50px; background: #fff; border-radius: 40px; transition: var(--transition); border: 1px solid rgba(93, 83, 74, 0.05); position: relative; }
+        .value-card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px rgba(93, 83, 74, 0.1); border-color: var(--point-orange); }
+        .icon-box { width: 60px; height: 60px; background: var(--warm-beige); color: var(--point-orange); border-radius: 18px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; }
+        .value-card h4 { font-size: 24px; margin-bottom: 15px; }
+        .value-card p { color: var(--text-sub); line-height: 1.8; font-size: 16px; font-weight: 300; }
+
+        .motto-box { background: var(--warm-brown); color: var(--soft-cream); padding: 80px 40px; border-radius: 50px; text-align: center; margin-bottom: 100px; position: relative; overflow: hidden; }
+        .motto-box i { position: absolute; top: -20px; left: -20px; font-size: 150px; opacity: 0.05; }
+        .motto-box p { font-size: 30px; font-weight: 700; letter-spacing: -1px; word-break: keep-all; }
+
+        @media (max-width: 768px) { .value-grid { grid-template-columns: 1fr; } .motto-box p { font-size: 22px; } }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="inner">
+            <a href="index.html" class="logo">KIM SU YOUNG</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="expertise.html">Expertise</a></li>
+                    <li><a href="story.html">Class Story</a></li>
+                    <li><a href="life.html" class="active">Life</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="life-hero reveal">
+            <div class="inner">
+                <h2>Life & Values</h2>
+                <p style="color:var(--text-sub); margin-top:15px;">단순한 기술 전달자가 아닌, 마음을 움직이는 튜터가 되고 싶습니다.</p>
+            </div>
+        </section>
+        <div class="inner">
+            <div class="value-grid">
+                <div class="value-card reveal">
+                    <div class="icon-box"><i data-lucide="heart-handshake"></i></div>
+                    <h4>따뜻한 디지털</h4>
+                    <p>기술의 편리함이 모든 이에게 따뜻하게 전달될 수 있도록 소외 없는 디지털 교육을 실천합니다.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="icon-box"><i data-lucide="sun"></i></div>
+                    <h4>밝은 에너지</h4>
+                    <p>학습자들에게 긍정적인 자극과 동기부여를 주는 활력 있는 수업 분위기를 조성합니다.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="icon-box"><i data-lucide="anchor"></i></div>
+                    <h4>신뢰와 실력</h4>
+                    <p>정확한 정보를 바탕으로 누구나 믿고 배울 수 있는 전문성을 갖추기 위해 매 순간 연구합니다.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="icon-box"><i data-lucide="coffee"></i></div>
+                    <h4>여유 있는 소통</h4>
+                    <p>강의 현장에서 질문에 귀 기울이고 함께 고민하며 정서적인 유대감을 형성하는 것을 중요하게 생각합니다.</p>
+                </div>
+            </div>
+            <div class="motto-box reveal">
+                <i data-lucide="quote"></i>
+                <p>"기술과 사람을 잇는 가장 따뜻한 가교가 되겠습니다."</p>
+            </div>
+        </div>
+    </main>
+    <script>
+        lucide.createIcons();
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) { reveals[i].classList.add("active"); }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>
